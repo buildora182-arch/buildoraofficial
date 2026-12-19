@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All editable site content (contact handles, services, tiers, projects, team) lives in `src/config/siteConfig.ts`; components read from it and never hard-code links. Why: the team updates details in one place.
+- The site is static: no database or server functions; inquiries leave through WhatsApp/Instagram deep links built in `src/lib/inquiry.ts`. Why: zero-backend requirement.

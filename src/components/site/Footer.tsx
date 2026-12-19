@@ -1,0 +1,82 @@
+import { Link } from "@tanstack/react-router";
+
+import { BRAND } from "@/config/siteConfig";
+import { instagramProfileUrl, whatsappUrl } from "@/lib/inquiry";
+
+import { InstagramIcon, WhatsAppIcon } from "./BrandIcons";
+import { Logo } from "./Logo";
+
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/projects", label: "Projects" },
+  { to: "/team", label: "Team" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-card/40">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+            {BRAND.tagline} {BRAND.positioning} for students.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 className="text-sm font-semibold text-foreground">Quick links</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {LINKS.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="text-muted-foreground transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Connect</h2>
+          <div className="mt-4 flex gap-3">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with BuilDora on WhatsApp"
+              className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-whatsapp hover:text-whatsapp"
+            >
+              <WhatsAppIcon className="size-5" />
+            </a>
+            <a
+              href={instagramProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BuilDora on Instagram"
+              className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+            >
+              <InstagramIcon className="size-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <div className="mx-auto max-w-6xl space-y-2 px-5 py-6 text-xs text-muted-foreground">
+          <p>
+            <span className="font-semibold text-foreground">Academic integrity:</span>{" "}
+            {BRAND.integrityNote}
+          </p>
+          <p>
+            © {new Date().getFullYear()} {BRAND.name}. Built by students, for students.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
