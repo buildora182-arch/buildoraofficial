@@ -42,7 +42,7 @@ function ServicesPage() {
         ship.
       </PageHeader>
 
-      <div className="mx-auto max-w-6xl space-y-8 px-5 py-16">
+      <div className="mx-auto max-w-6xl space-y-5 px-4 py-10 sm:space-y-8 sm:px-5 sm:py-16">
         {SERVICES.map((service, index) => {
           const Icon = ICONS[service.id];
           return (
@@ -50,7 +50,7 @@ function ServicesPage() {
               key={service.id}
               id={service.id}
               aria-labelledby={`${service.id}-title`}
-              className="surface-card scroll-mt-24 p-6 sm:p-10"
+              className="surface-card scroll-mt-20 p-5 sm:p-10"
             >
               <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
                 <div>
@@ -62,7 +62,7 @@ function ServicesPage() {
                       Service 0{index + 1}
                     </span>
                   </div>
-                  <h2 id={`${service.id}-title`} className="mt-5 text-2xl font-bold sm:text-3xl">
+                  <h2 id={`${service.id}-title`} className="mt-5 text-xl font-bold text-balance sm:text-3xl">
                     {service.title}
                   </h2>
                   <p className="mt-3 text-sm font-medium text-gold">{service.audience}</p>
@@ -85,17 +85,17 @@ function ServicesPage() {
                     {service.options.map((option) => (
                       <li
                         key={option.name}
-                        className="rounded-xl border border-border bg-background/60 p-5"
+                        className="rounded-xl border border-border bg-background/60 p-4 sm:p-5"
                       >
                         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
                           <Check className="mt-0.5 size-5 shrink-0 text-primary" />
                           <div className="min-w-0">
-                            <h4 className="font-semibold">{option.name}</h4>
+                            <h4 className="font-semibold text-pretty">{option.name}</h4>
                             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                               {option.description}
                             </p>
                             {option.note && (
-                              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
+                              <p className="mt-3 inline-flex items-center gap-1.5 rounded-2xl bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
                                 <MapPin className="size-3.5" />
                                 {option.note}
                               </p>

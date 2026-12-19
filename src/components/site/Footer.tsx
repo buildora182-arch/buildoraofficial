@@ -17,8 +17,8 @@ const LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card/40">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-5 sm:py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="sm:col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             {BRAND.tagline} {BRAND.positioning} for students.
@@ -27,12 +27,12 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <h2 className="text-sm font-semibold text-foreground">Quick links</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-2 text-sm">
             {LINKS.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-muted-foreground transition-colors hover:text-primary"
+                  className="inline-flex min-h-10 items-center text-muted-foreground transition-colors hover:text-primary"
                 >
                   {link.label}
                 </Link>
@@ -67,7 +67,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl space-y-2 px-5 py-6 text-xs text-muted-foreground">
+        <div className="mx-auto max-w-6xl space-y-2 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-5 text-xs text-muted-foreground">
           <p>
             <span className="font-semibold text-foreground">Academic integrity:</span>{" "}
             {BRAND.integrityNote}

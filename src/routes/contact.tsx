@@ -125,9 +125,9 @@ function ContactPage() {
         pre-filled — you only tap Send.
       </PageHeader>
 
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 lg:grid-cols-[1fr_1.35fr]">
-        <div className="space-y-5">
-          <article className="surface-card p-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-10 sm:gap-8 sm:px-5 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <div className="min-w-0 space-y-5">
+          <article className="surface-card p-5 sm:p-6">
             <span className="flex size-12 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp">
               <WhatsAppIcon className="size-6" />
             </span>
@@ -140,7 +140,7 @@ function ContactPage() {
             </WhatsAppButton>
           </article>
 
-          <article className="surface-card p-6">
+          <article className="surface-card p-5 sm:p-6">
             <span className="flex size-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
               <InstagramIcon className="size-6" />
             </span>
@@ -169,7 +169,7 @@ function ContactPage() {
 
         <section
           aria-labelledby="inquiry-title"
-          className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+          className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-8"
         >
           {sentMessage ? (
             <div aria-live="polite">
@@ -222,7 +222,7 @@ function ContactPage() {
                   id="fullName"
                   autoComplete="name"
                   maxLength={80}
-                  className="mt-2 h-11"
+                  className="mt-2 h-12"
                   value={values.fullName}
                   onChange={(event) => update("fullName", event.target.value)}
                   aria-invalid={Boolean(errors.fullName)}
@@ -235,9 +235,9 @@ function ContactPage() {
                 <Label htmlFor="college">College & Branch</Label>
                 <Input
                   id="college"
-                  placeholder="e.g. ABC College — BCA, 3rd year"
+                  placeholder="e.g. ABC College, BCA"
                   maxLength={120}
-                  className="mt-2 h-11"
+                  className="mt-2 h-12"
                   value={values.college}
                   onChange={(event) => update("college", event.target.value)}
                   aria-invalid={Boolean(errors.college)}
@@ -251,20 +251,20 @@ function ContactPage() {
                 <Select value={values.service} onValueChange={(value) => update("service", value)}>
                   <SelectTrigger
                     id="service"
-                    className="mt-2 h-11 w-full"
+                    className="mt-2 h-12 w-full text-left text-base md:text-sm [&>span]:truncate"
                     aria-invalid={Boolean(errors.service)}
                     aria-describedby="service-error"
                   >
                     <SelectValue placeholder="Choose a service or tier" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="max-w-[calc(100vw-2rem)]">
                     {INQUIRY_SERVICE_GROUPS.map((group) => (
                       <SelectGroup key={group.label}>
                         <SelectLabel className="text-xs text-muted-foreground">
                           {group.label}
                         </SelectLabel>
                         {group.options.map((option) => (
-                          <SelectItem key={option} value={option}>
+                          <SelectItem key={option} value={option} className="py-2.5 whitespace-normal">
                             {option}
                           </SelectItem>
                         ))}
@@ -287,7 +287,7 @@ function ContactPage() {
                     <Label
                       key={mode}
                       htmlFor={`mode-${mode}`}
-                      className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-background/60 px-4 py-3 font-normal has-data-[state=checked]:border-primary has-data-[state=checked]:text-primary"
+                      className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-border bg-background/60 px-4 py-3 font-normal has-data-[state=checked]:border-primary has-data-[state=checked]:text-primary"
                     >
                       <RadioGroupItem id={`mode-${mode}`} value={mode} />
                       {mode}
@@ -313,7 +313,7 @@ function ContactPage() {
                 <FieldError id="message-error" message={errors.message} />
               </div>
 
-              <Button type="submit" variant="whatsapp" size="lg" className="w-full">
+              <Button type="submit" variant="whatsapp" size="lg" className="h-auto min-h-12 w-full py-3 whitespace-normal">
                 <Send /> Send Inquiry via WhatsApp
               </Button>
             </form>

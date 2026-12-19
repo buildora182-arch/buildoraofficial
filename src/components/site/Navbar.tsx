@@ -19,7 +19,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-5">
         <Link to="/" onClick={close} aria-label="BuilDora home">
           <Logo />
         </Link>
@@ -44,7 +44,7 @@ export function Navbar() {
         <Button
           variant="ghost"
           size="icon-lg"
-          className="md:hidden"
+          className="size-11 md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -58,7 +58,7 @@ export function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-border bg-background px-5 pt-2 pb-5 md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background px-4 pt-2 pb-5 md:hidden"
         >
           <div className="flex flex-col">
             {LINKS.map((link) => (

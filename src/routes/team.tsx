@@ -33,10 +33,10 @@ function TeamPage() {
         A small, hands-on team of students who build, mentor and keep every project on course.
       </PageHeader>
 
-      <div className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid gap-6 md:grid-cols-2">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-5 sm:py-16">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
           {TEAM.founders.map((founder) => (
-            <article key={founder.name} className="surface-card p-8">
+            <article key={founder.name} className="surface-card p-6 sm:p-8">
               <div
                 className="flex size-20 items-center justify-center rounded-2xl bg-linear-to-br from-primary/25 to-gold/25 font-display text-2xl font-bold text-foreground ring-1 ring-primary/40"
                 aria-hidden="true"
@@ -50,12 +50,12 @@ function TeamPage() {
           ))}
         </div>
 
-        <div className="surface-card mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 p-6">
+        <div className="surface-card mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5 sm:mt-6 sm:gap-5 sm:p-6">
           <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Users className="size-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-display text-2xl font-bold">
+            <p className="font-display text-xl font-bold sm:text-2xl">
               +{TEAM.associates.count} {TEAM.associates.label}
             </p>
             <p className="text-sm text-muted-foreground">
@@ -65,7 +65,7 @@ function TeamPage() {
         </div>
 
         <div className="mt-12 text-center">
-          <Button asChild variant="gold" size="lg">
+          <Button asChild variant="gold" size="lg" className="w-full sm:w-auto">
             <Link to="/contact">
               Talk to the team <ArrowRight />
             </Link>

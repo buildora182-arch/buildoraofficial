@@ -35,9 +35,9 @@ function ProjectsPage() {
         demo, then read the code behind it.
       </PageHeader>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-10 sm:grid-cols-2 sm:gap-6 sm:px-5 sm:py-16 lg:grid-cols-3">
         {PROJECTS.map((project) => (
-          <article key={project.title} className="surface-card flex flex-col overflow-hidden">
+          <article key={project.title} className="surface-card flex min-w-0 flex-col overflow-hidden">
             <div className="relative aspect-[16/10] overflow-hidden border-b border-border">
               <img
                 src={project.thumbnail}
@@ -51,7 +51,7 @@ function ProjectsPage() {
                 {project.type}
               </span>
             </div>
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
               <h2 className="text-xl font-semibold">{project.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {project.description}
@@ -67,12 +67,12 @@ function ProjectsPage() {
                 ))}
               </ul>
               <div className="mt-auto grid gap-3 pt-6">
-                <Button asChild>
+                <Button asChild className="h-11">
                   <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLink /> Live Demo
                   </a>
                 </Button>
-                <Button asChild variant="outline">
+                <Button asChild variant="outline" className="h-11">
                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                     <GitHubIcon /> View Code on GitHub
                   </a>
