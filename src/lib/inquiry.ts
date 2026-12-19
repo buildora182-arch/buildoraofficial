@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  CONTACT_EMAIL,
   DEFAULT_WHATSAPP_MESSAGE,
   INQUIRY_SERVICE_GROUPS,
   INSTAGRAM_USERNAME,
@@ -74,6 +75,14 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string 
 
 export function serviceBookingMessage(serviceTitle: string): string {
   return `Hi BuilDora team, I'd like to book: ${serviceTitle}. Please share the next steps.`;
+}
+
+/** Opens the visitor's email app with the address, subject and message filled in. */
+export function emailUrl(
+  message: string = DEFAULT_WHATSAPP_MESSAGE,
+  subject: string = "Inquiry for BuilDora",
+): string {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
 export const instagramDmUrl = `https://ig.me/m/${INSTAGRAM_USERNAME}`;

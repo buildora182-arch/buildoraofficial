@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { WHATSAPP_NUMBER } from "@/config/siteConfig";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/config/siteConfig";
 import {
   buildInquiryMessage,
+  emailUrl,
   serviceBookingMessage,
   validateInquiry,
   whatsappUrl,
@@ -46,6 +47,15 @@ describe("inquiry form", () => {
     expect(whatsappUrl()).toBe(
       `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20BuilDora%20team%2C%20I'd%20like%20to%20know%20more%20about%20your%20services!`,
     );
+  });
+
+  it("pre-fills an email to the team with every field of a valid inquiry", () => {
+    const result = validateInquiry(valid);
+    if (!result.ok) throw new Error("expected a valid inquiry");
+    const url = emailUrl(buildInquiryMessage(result.data));
+    expect(url.startsWith(`mailto:${CONTACT_EMAIL}?subject=`)).toBe(true);
+    const body = decodeURIComponent(url.split("&body=")[1] ?? "");
+    for (const value of Object.values(valid)) expect(body).toContain(value);
   });
 
   it("mentions the specific service in a booking message", () => {

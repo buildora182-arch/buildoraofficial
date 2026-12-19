@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
 import { BRAND } from "@/config/siteConfig";
-import { instagramProfileUrl, whatsappUrl } from "@/lib/inquiry";
+import { Mail } from "lucide-react";
+
+import { emailUrl, instagramProfileUrl, whatsappUrl } from "@/lib/inquiry";
 
 import { InstagramIcon, WhatsAppIcon } from "./BrandIcons";
 import { Logo } from "./Logo";
@@ -61,6 +63,13 @@ export function Footer() {
               className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold"
             >
               <InstagramIcon className="size-5" />
+            </a>
+            <a
+              href={emailUrl()}
+              aria-label="Email BuilDora"
+              className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <Mail className="size-5" />
             </a>
           </div>
         </div>

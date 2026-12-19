@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Pencil, Send } from "lucide-react";
+import { Check, Copy, Mail, Pencil, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/BrandIcons";
@@ -19,9 +19,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { INQUIRY_SERVICE_GROUPS, INSTAGRAM_USERNAME, PREFERRED_MODES } from "@/config/siteConfig";
+import {
+  CONTACT_EMAIL,
+  INQUIRY_SERVICE_GROUPS,
+  INSTAGRAM_USERNAME,
+  PREFERRED_MODES,
+} from "@/config/siteConfig";
 import {
   buildInquiryMessage,
+  emailUrl,
   instagramDmUrl,
   instagramProfileUrl,
   validateInquiry,
@@ -37,7 +43,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Chat with BuilDora on WhatsApp, DM us on Instagram, or send a quick inquiry about projects, internships and resumes.",
+          "Chat with BuilDora on WhatsApp, DM us on Instagram, email us, or send a quick inquiry about projects, internships and resumes.",
       },
       { property: "og:title", content: "Contact — BuilDora" },
       {
@@ -165,6 +171,24 @@ function ContactPage() {
               </a>
             </p>
           </article>
+
+          <article className="surface-card p-5 sm:p-6">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <Mail className="size-6" />
+            </span>
+            <h2 className="mt-4 text-xl font-semibold">Send an Email</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Prefer email? Write to us and we will reply from the same address.
+            </p>
+            <Button asChild size="lg" className="mt-5 w-full font-semibold">
+              <a href={emailUrl()}>
+                <Mail /> Email Us
+              </a>
+            </Button>
+            <p className="mt-3 text-center text-sm break-all text-muted-foreground">
+              {CONTACT_EMAIL}
+            </p>
+          </article>
         </div>
 
         <section
@@ -181,8 +205,8 @@ function ContactPage() {
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 WhatsApp should have opened in a new tab with your message filled in — just tap
-                Send. If it did not open, use the button below, or copy the message and paste it
-                into an Instagram DM.
+                Send. If it did not open, use the button below, send it by email, or copy the
+                message and paste it into an Instagram DM.
               </p>
               <pre className="mt-5 max-h-72 overflow-auto rounded-xl border border-border bg-background p-4 font-sans text-sm whitespace-pre-wrap text-foreground">
                 {sentMessage}
@@ -200,7 +224,17 @@ function ContactPage() {
                     <InstagramIcon /> Paste in Instagram DM
                   </a>
                 </Button>
-                <Button variant="ghost" size="lg" onClick={() => setSentMessage(null)}>
+                <Button asChild variant="outline" size="lg">
+                  <a href={emailUrl(sentMessage)}>
+                    <Mail /> Send by Email
+                  </a>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="lg"
+                  className="sm:col-span-2"
+                  onClick={() => setSentMessage(null)}
+                >
                   <Pencil /> Edit inquiry
                 </Button>
               </div>

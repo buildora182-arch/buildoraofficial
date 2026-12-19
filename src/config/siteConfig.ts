@@ -12,6 +12,9 @@ export const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 /** Instagram username without the @. */
 export const INSTAGRAM_USERNAME = "buildora_official";
 
+/** Email address clients can write to. */
+export const CONTACT_EMAIL = "your-email@example.com";
+
 export const BRAND = {
   name: "BuilDora",
   tagline: "Explore. Build. Launch.",
