@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "asset_id": "GENERATE-NEW-UUID",
+  "project_id": "YOUR-PHARMACHECK-PROJECT-ID",
+  "url": "/assets/pharmacheck.png",
+  "r2_key": "YOUR-PHARMACHECK-ASSET-KEY",
+  "original_filename": "pharmacheck.png",
+  "size": 330328,
+  "content_type": "image/png",
+  "created_at": "2026-12-21T00:00:00Z"
+}

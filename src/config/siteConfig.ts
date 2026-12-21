@@ -7,13 +7,13 @@ import attendEaseThumb from "@/assets/project-attendease.jpg.asset.json";
 import shelfSyncThumb from "@/assets/project-shelfsync.jpg.asset.json";
 
 /** WhatsApp number with country code, digits only (no +, spaces or dashes). */
-export const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+export const WHATSAPP_NUMBER = "8310512069";
 
 /** Instagram username without the @. */
-export const INSTAGRAM_USERNAME = "buildora_official";
+export const INSTAGRAM_USERNAME = "thebuildora.official";
 
 /** Email address clients can write to. */
-export const CONTACT_EMAIL = "your-email@example.com";
+export const CONTACT_EMAIL = "buildora182@gmail.com";
 
 export const BRAND = {
   name: "BuilDora",
@@ -76,7 +76,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "internship",
-    title: "Industry Technical Internship Program (Partnered with Kalpa Supermarket)",
+    title: "Industry Technical Internship Program (Partnered with Kalpa Private ltd)",
     shortTitle: "Industry Technical Internship Program",
     audience: "For students who want real-world exposure before placements.",
     summary:
@@ -91,7 +91,7 @@ export const SERVICES: Service[] = [
       {
         name: "Verifiable work experience certificate",
         description:
-          "Issued legally through our partner retail business, Kalpa Supermarket.",
+          "Issued legally through our partner retail business, Kalpa Private ltd",
       },
     ],
   },
@@ -162,34 +162,34 @@ export interface Project {
 /** Sample projects — replace titles, descriptions and both links with your real ones. */
 export const PROJECTS: Project[] = [
   {
-    title: "CampusCart",
+    title: " PharmaCheck – Smart Medicine Traceability",
     description:
-      "A student marketplace for buying and selling books, notes and gadgets within a college campus.",
+      " A blockchain-powered medicine supply chain platform with NFC-based verification to track medicines and ensure authenticity from manufacturer to consumer.",
     type: "Web",
-    stack: ["React", "Node.js", "MongoDB"],
+    stack: ["React", "Node.js", "SQL"],
     thumbnail: campusCartThumb.url,
     liveDemoUrl: "https://example.com/campuscart-demo",
-    githubUrl: "https://github.com/your-github-username/campuscart",
+    githubUrl: "https://github.com/ShreeHarsha-bot/pharmacheck-demo",
   },
   {
-    title: "AttendEase",
+    title: " Infinite Gallery – Explore Images",
     description:
-      "A mobile attendance app where faculty show a QR code and students check in within seconds.",
-    type: "App",
-    stack: ["Flutter", "Firebase"],
+      "A simple and responsive image gallery built to explore and view an unlimited collection of images with a clean, visually appealing interface.",
+    type: "Web",
+    stack: ["React.js", "Tailwind CSS"],
     thumbnail: attendEaseThumb.url,
     liveDemoUrl: "https://example.com/attendease-demo",
-    githubUrl: "https://github.com/your-github-username/attendease",
+    githubUrl: "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/GallaryPrjct/Gallary",
   },
   {
-    title: "ShelfSync",
+    title: "NotesApp – Smart Note Organizer",
     description:
-      "An inventory and billing dashboard for a neighbourhood supermarket with low-stock alerts.",
+      "A clean and modern note-taking application that allows users to create, organize, edit, and manage their notes with ease.",
     type: "Web",
-    stack: ["React", "Express", "PostgreSQL"],
+    stack: ["React.js", "JS", "Tailwind CSS"],
     thumbnail: shelfSyncThumb.url,
     liveDemoUrl: "https://example.com/shelfsync-demo",
-    githubUrl: "https://github.com/your-github-username/shelfsync",
+    githubUrl: "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/Notesapp",
   },
 ];
 
@@ -206,7 +206,7 @@ export const TEAM = {
       initials: "SN",
       role: "Co-Founder & Operations Lead",
       focus:
-        "Student coordination, Kalpa Supermarket internship partnerships, timelines & operations",
+        "Student coordination, Kalpa Private ltd internship partnerships, timelines & operations",
     },
   ],
   associates: { count: 1, label: "Technical Associate" },

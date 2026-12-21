@@ -126,7 +126,7 @@ function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Let's chart your next build">
+      <PageHeader eyebrow="Contact" title="Let's start your next build">
         Message us directly, or fill in the inquiry and we will open WhatsApp with everything
         pre-filled — you only tap Send.
       </PageHeader>
