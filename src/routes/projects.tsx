@@ -13,7 +13,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Sample Web & App projects built with BuilDora's guidance, each with a live demo and source code on GitHub.",
+          "Sample Web & App projects built with BuilDora's guidance, each with a live demo and source code on GitHub. ",
       },
       { property: "og:title", content: "Sample Projects — BuilDora" },
       {
