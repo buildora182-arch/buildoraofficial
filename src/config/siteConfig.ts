@@ -2,9 +2,6 @@
  * BuilDora — single source of truth for everything the team may want to edit.
  * Update numbers, handles, links, services, projects and team here; pages read from this file.
  */
-import campusCartThumb from "@/assets/project-campuscart.jpg.asset.json";
-import attendEaseThumb from "@/assets/project-attendease.jpg.asset.json";
-import shelfSyncThumb from "@/assets/project-shelfsync.jpg.asset.json";
 
 /** WhatsApp number with country code, digits only (no +, spaces or dashes). */
 export const WHATSAPP_NUMBER = "8310512069";
@@ -162,24 +159,25 @@ export interface Project {
 /** Sample projects — replace titles, descriptions and both links with your real ones. */
 export const PROJECTS: Project[] = [
   {
-    title: " PharmaCheck – Smart Medicine Traceability",
+    title: "PharmaCheck – Smart Medicine Traceability",
     description:
-      " A blockchain-powered medicine supply chain platform with NFC-based verification to track medicines and ensure authenticity from manufacturer to consumer.",
+      "A blockchain-powered medicine supply chain platform with NFC-based verification to track medicines and ensure authenticity from manufacturer to consumer.",
     type: "Web",
     stack: ["React", "Node.js", "SQL"],
-    thumbnail: campusCartThumb.url,
+    thumbnail: "",
     liveDemoUrl: "https://example.com/campuscart-demo",
     githubUrl: "https://github.com/ShreeHarsha-bot/pharmacheck-demo",
   },
   {
-    title: " Infinite Gallery – Explore Images",
+    title: "Infinite Gallery – Explore Images",
     description:
       "A simple and responsive image gallery built to explore and view an unlimited collection of images with a clean, visually appealing interface.",
     type: "Web",
     stack: ["React.js", "Tailwind CSS"],
-    thumbnail: attendEaseThumb.url,
+    thumbnail: "",
     liveDemoUrl: "https://example.com/attendease-demo",
-    githubUrl: "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/GallaryPrjct/Gallary",
+    githubUrl:
+      "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/GallaryPrjct/Gallary",
   },
   {
     title: "NotesApp – Smart Note Organizer",
@@ -187,9 +185,10 @@ export const PROJECTS: Project[] = [
       "A clean and modern note-taking application that allows users to create, organize, edit, and manage their notes with ease.",
     type: "Web",
     stack: ["React.js", "JS", "Tailwind CSS"],
-    thumbnail: shelfSyncThumb.url,
+    thumbnail: "",
     liveDemoUrl: "https://example.com/shelfsync-demo",
-    githubUrl: "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/Notesapp",
+    githubUrl:
+      "https://github.com/ShreeHarsha-bot/My_Repo/tree/main/React/Mini-Projects/Notesapp",
   },
 ];
 
